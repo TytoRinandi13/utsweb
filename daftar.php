@@ -79,14 +79,54 @@
         <div class="container">
             <h1>Data Registrasi User</h1>
             
-            <?php if (isset($_POST['submit'])): ?>
-                <div class="success-message">
-                    Registrasi Berhasil!
-                </div>
-                
+             <?php if (isset($_POST['submit'])): ?>
+                <?php 
+                    $nama_depan = htmlspecialchars($_POST['nama_depan']);
+                    $nama_belakang = htmlspecialchars($_POST['nama_belakang']);
+                    $umur = intval($_POST['umur']);
+                    $asal_kota = htmlspecialchars($_POST['asal_kota']);
+                ?>
+
+                <?php if ($umur < 10): ?>
+                    <div class="warning-message">
+                        ⚠️ Batas minimal umur yang dimasukkan adalah 10!
+                    </div>
+                    <div class="back-button">
+                        <a href="index.html">Kembali ke Form Registrasi</a>
+                    </div>
+                <?php else: ?>
+                    <div class="success-message">
+                        ✅ Registrasi Berhasil!
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Lengkap</th>
+                                <th>Umur</th>
+                                <th>Asal Kota</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                                for ($i = 1; $i <= $umur; $i++) {
+                                    if ($i % 2 == 0 && $i != 4 && $i != 8) {
+                                        echo "
+                                        <tr>
+                                            <td>$i</td>
+                                            <td>{$nama_depan} {$nama_belakang}</td>
+                                            <td>{$umur}</td>
+                                            <td>{$asal_kota}</td>
+                                        </tr>";
+                                    }
+                                }
+                            ?>
+                        </tbody>
+                    </table>
                 <div class="back-button">
                     <a href="index.html">Kembali ke Form Registrasi</a>
                 </div>
+                <?php endif; ?>
             <?php else: ?>
                 <div style="text-align: center; color: #dc3545; padding: 20px;">
                     <h3>Error: Data tidak ditemukan</h3>
